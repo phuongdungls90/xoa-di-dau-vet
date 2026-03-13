@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xóa Đi Dấu Vết – Maekawa Homare</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --deep:#020d1a; --abyss:#040f1f; --midnight:#071428; --navy:#0a1e3d;
+  --ocean:#0d2d5e; --blue:#1a4a8a; --teal:#1e8fa8; --aqua:#3bbfcf;
+  --foam:#a8dfe8; --white:#f0f8ff; --cream:#e8f4f8; --muted:#7ab0c8;
+  --gold:#c9a84c; --gold-light:#e8c96a; --gold-dim:rgba(201,168,76,0.15);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Montserrat',sans-serif;background:var(--deep);color:var(--white);overflow-x:hidden;line-height:1.7}
+
+/* NAV */
+nav{position:fixed;top:0;width:100%;z-index:1000;padding:0 2.5rem;background:rgba(2,13,26,0.88);backdrop-filter:blur(16px);border-bottom:1px solid rgba(59,191,207,0.12)}
+.nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--aqua);letter-spacing:3px;text-decoration:none}
+.nav-links{display:flex;gap:2.2rem;list-style:none}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;transition:color 0.3s}
+.nav-links a:hover{color:var(--aqua)}
+
+/* HERO */
+#hero{min-height:100vh;position:relative;overflow:hidden;display:flex;align-items:center;
+  background:radial-gradient(ellipse at 30% 60%,#0d2d5e 0%,transparent 55%),
+             radial-gradient(ellipse at 75% 20%,#071428 0%,transparent 50%),
+             linear-gradient(170deg,#020d1a 0%,#040f1f 40%,#020810 100%)}
+.hero-parallax-bg{position:absolute;inset:-20%;width:140%;height:140%;
+  background:radial-gradient(ellipse at 20% 50%,rgba(13,45,94,0.7) 0%,transparent 45%),
+             radial-gradient(ellipse at 80% 30%,rgba(30,143,168,0.12) 0%,transparent 40%);
+  will-change:transform}
+
+/* Light rays */
+.light-ray{position:absolute;pointer-events:none;width:2px;height:60vh;
+  background:linear-gradient(180deg,transparent,rgba(59,191,207,0.08),transparent);
+  transform-origin:top center;animation:ray-sway 12s ease-in-out infinite}
+.ray1{left:15%;top:0;transform:rotate(15deg);animation-delay:0s}
+.ray2{left:35%;top:0;transform:rotate(-8deg);animation-delay:-3s;width:1px;opacity:0.5}
+.ray3{right:20%;top:0;transform:rotate(-18deg);animation-delay:-6s}
+.ray4{right:40%;top:0;transform:rotate(5deg);animation-delay:-9s;width:1px;opacity:0.4}
+@keyframes ray-sway{0%,100%{opacity:0.4}50%{opacity:0.8}}
+
+/* Jellyfish */
+.jelly{position:absolute;pointer-events:none;border-radius:50% 50% 45% 45%;animation:jelly-float linear infinite;will-change:transform}
+.jelly::after{content:'';position:absolute;bottom:-55%;left:50%;transform:translateX(-50%);width:1px;height:60%;
+  background:linear-gradient(180deg,rgba(59,191,207,0.4),transparent);
+  box-shadow:-8px 0 0 rgba(59,191,207,0.15),8px 0 0 rgba(59,191,207,0.15),-16px 10px 0 rgba(59,191,207,0.1),16px 10px 0 rgba(59,191,207,0.1)}
+@keyframes jelly-float{0%{transform:translateY(110vh) rotate(0deg);opacity:0}5%{opacity:1}95%{opacity:0.6}100%{transform:translateY(-20vh) rotate(360deg);opacity:0}}
+.j1{width:90px;height:65px;left:8%;background:radial-gradient(ellipse,rgba(59,191,207,0.25),rgba(30,143,168,0.08));animation-duration:22s;animation-delay:0s}
+.j2{width:55px;height:40px;left:22%;background:radial-gradient(ellipse,rgba(168,223,232,0.2),rgba(59,191,207,0.05));animation-duration:28s;animation-delay:-8s}
+.j3{width:120px;height:85px;right:12%;background:radial-gradient(ellipse,rgba(30,143,168,0.2),rgba(13,45,94,0.1));animation-duration:35s;animation-delay:-15s}
+.j4{width:40px;height:30px;right:28%;background:radial-gradient(ellipse,rgba(59,191,207,0.3),transparent);animation-duration:20s;animation-delay:-5s}
+.j5{width:70px;height:50px;left:55%;background:radial-gradient(ellipse,rgba(168,223,232,0.15),transparent);animation-duration:30s;animation-delay:-20s}
+.j6{width:35px;height:25px;left:40%;background:radial-gradient(ellipse,rgba(59,191,207,0.2),transparent);animation-duration:18s;animation-delay:-12s}
+
+.hero-content{position:relative;z-index:10;max-width:1200px;margin:0 auto;padding:8rem 2.5rem 5rem;display:grid;grid-template-columns:1fr 1.1fr;gap:5rem;align-items:center}
+.hero-book{display:flex;justify-content:center}
+.book-scene{position:relative;display:inline-block;perspective:1000px}
+.book-3d{transform-style:preserve-3d;transition:transform 0.6s ease;cursor:pointer}
+.book-3d:hover{transform:rotateY(-12deg) rotateX(4deg)}
+.book-cover-img{width:300px;display:block;border-radius:3px 14px 14px 3px;
+  box-shadow:-10px 10px 40px rgba(0,0,0,0.8),0 25px 70px rgba(13,45,94,0.6),0 0 100px rgba(59,191,207,0.15),inset -3px 0 8px rgba(0,0,0,0.4)}
+.book-spine{position:absolute;left:-12px;top:0;bottom:0;width:12px;background:linear-gradient(90deg,#030a14,#0a1e3d);border-radius:3px 0 0 3px;box-shadow:-4px 4px 20px rgba(0,0,0,0.6)}
+.book-glow{position:absolute;inset:-30px;background:radial-gradient(ellipse,rgba(59,191,207,0.18) 0%,transparent 65%);border-radius:50%;pointer-events:none;animation:book-pulse 5s ease-in-out infinite}
+@keyframes book-pulse{0%,100%{opacity:0.5;transform:scale(1)}50%{opacity:1;transform:scale(1.08)}}
+.book-award{position:absolute;bottom:-20px;right:-20px;width:80px;height:80px;border-radius:50%;background:conic-gradient(var(--gold),var(--gold-light),var(--gold));display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(201,168,76,0.5);animation:award-spin 20s linear infinite}
+@keyframes award-spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+.book-award-inner{position:absolute;inset:4px;border-radius:50%;background:var(--midnight);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px}
+.book-award-inner span{font-size:0.45rem;color:var(--gold-light);letter-spacing:0.5px;line-height:1.3;font-weight:600}
+.book-fallback{width:300px;height:420px;background:linear-gradient(135deg,#0d2d5e,#1e8fa8);border-radius:3px 14px 14px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;box-shadow:-10px 10px 40px rgba(0,0,0,0.8)}
+
+.hero-text{display:flex;flex-direction:column;gap:1.8rem}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:0.6rem;background:rgba(59,191,207,0.08);border:1px solid rgba(59,191,207,0.3);color:var(--aqua);padding:0.45rem 1.2rem;border-radius:50px;font-size:0.72rem;letter-spacing:2.5px;text-transform:uppercase;width:fit-content}
+.hero-eyebrow::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--aqua);animation:blink 2s ease-in-out infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.2}}
+.hero-title{font-family:'Playfair Display',serif;font-size:clamp(3rem,6vw,5.5rem);font-weight:400;line-height:1.05;color:var(--white);text-shadow:0 0 60px rgba(59,191,207,0.2)}
+.hero-title em{font-style:italic;color:var(--aqua);display:block}
+.hero-subtitle{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--muted);letter-spacing:3px;text-transform:uppercase}
+.hero-subtitle strong{color:var(--foam);font-weight:400}
+.hero-tagline{font-family:'Cormorant Garamond',serif;font-size:1.25rem;font-style:italic;color:var(--cream);line-height:1.7;border-left:2px solid var(--aqua);padding-left:1.2rem;opacity:0.9}
+.hero-meta{display:flex;gap:2rem;flex-wrap:wrap}
+.meta-pill{display:flex;flex-direction:column;gap:0.2rem;padding:0.8rem 1.2rem;background:rgba(255,255,255,0.03);border:1px solid rgba(59,191,207,0.15);border-radius:10px}
+.meta-pill .label{font-size:0.65rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.meta-pill .value{font-size:0.9rem;color:var(--aqua);font-weight:500}
+.hero-cta{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:linear-gradient(135deg,var(--teal),var(--aqua));color:var(--deep);padding:1rem 2.2rem;border-radius:50px;text-decoration:none;font-size:0.85rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;transition:all 0.3s;box-shadow:0 4px 25px rgba(59,191,207,0.35)}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 35px rgba(59,191,207,0.55)}
+.btn-outline{background:transparent;color:var(--aqua);padding:1rem 2.2rem;border-radius:50px;text-decoration:none;font-size:0.85rem;letter-spacing:1.5px;text-transform:uppercase;border:1.5px solid rgba(59,191,207,0.5);transition:all 0.3s}
+.btn-outline:hover{background:rgba(59,191,207,0.08);transform:translateY(-3px)}
+.hero-scroll{position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;color:var(--muted);font-size:0.65rem;letter-spacing:2px;text-transform:uppercase;animation:scroll-bounce 2.5s ease-in-out infinite}
+.hero-scroll::after{content:'';width:1px;height:40px;background:linear-gradient(180deg,var(--aqua),transparent)}
+@keyframes scroll-bounce{0%,100%{transform:translateX(-50%) translateY(0)}50%{transform:translateX(-50%) translateY(8px)}}
+
+/* WAVE */
+.wave{width:100%;overflow:hidden;line-height:0;margin-top:-2px}
+.wave svg{display:block;width:100%}
+
+/* SECTIONS */
+section{padding:6rem 2.5rem}
+.container{max-width:1100px;margin:0 auto}
+.section-tag{font-size:0.7rem;letter-spacing:4px;text-transform:uppercase;color:var(--aqua);margin-bottom:0.8rem;display:block}
+.section-heading{font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3rem);font-weight:400;color:var(--white);margin-bottom:0.5rem;line-height:1.2}
+.section-heading em{font-style:italic;color:var(--aqua)}
+.divider{width:50px;height:1px;background:linear-gradient(90deg,var(--aqua),transparent);margin:1.2rem 0 2.5rem}
+
+/* INTRO */
+#intro{background:linear-gradient(180deg,var(--deep) 0%,var(--abyss) 100%)}
+.intro-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:5rem;align-items:start}
+.intro-text p{color:rgba(240,248,255,0.8);font-size:1rem;line-height:1.9;margin-bottom:1.3rem}
+.intro-text p:first-of-type::first-letter{font-family:'Cormorant Garamond',serif;font-size:4rem;float:left;line-height:0.75;margin-right:0.08em;color:var(--aqua);font-weight:300}
+.award-card{background:linear-gradient(135deg,rgba(201,168,76,0.08),rgba(201,168,76,0.03));border:1px solid rgba(201,168,76,0.25);border-radius:16px;padding:1.8rem;margin-top:2rem}
+.award-card h4{color:var(--gold-light);font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;margin-bottom:0.7rem}
+.award-card p{color:rgba(240,248,255,0.75);font-size:0.92rem}
+.stat-list{display:flex;flex-direction:column;gap:1.2rem}
+.stat-item{background:rgba(255,255,255,0.025);border:1px solid rgba(59,191,207,0.15);border-radius:14px;padding:1.5rem;transition:border-color 0.3s,transform 0.3s;display:flex;gap:1rem;align-items:flex-start}
+.stat-item:hover{border-color:rgba(59,191,207,0.4);transform:translateX(6px)}
+.stat-icon{font-size:1.8rem;flex-shrink:0}
+.stat-item h4{color:var(--aqua);font-size:0.78rem;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:0.3rem}
+.stat-item p{color:rgba(240,248,255,0.7);font-size:0.88rem}
+
+/* SUMMARY */
+#summary{background:linear-gradient(180deg,var(--abyss) 0%,var(--midnight) 100%)}
+.timeline{position:relative;padding-left:2.5rem}
+.timeline::before{content:'';position:absolute;left:0;top:0;bottom:0;width:1px;background:linear-gradient(180deg,var(--aqua),rgba(59,191,207,0.2),transparent)}
+.tl-item{position:relative;margin-bottom:3rem}
+.tl-dot{position:absolute;left:-2.9rem;top:0.4rem;width:10px;height:10px;border-radius:50%;background:var(--aqua);box-shadow:0 0 15px var(--aqua)}
+.tl-chapter{font-size:0.65rem;color:var(--aqua);letter-spacing:2px;text-transform:uppercase;margin-bottom:0.4rem}
+.tl-item h4{font-family:'Cormorant Garamond',serif;font-size:1.3rem;color:var(--foam);margin-bottom:0.6rem;font-weight:400}
+.tl-item p{color:rgba(240,248,255,0.7);font-size:0.92rem;line-height:1.8}
+
+/* THEMES */
+#themes{background:linear-gradient(180deg,var(--midnight) 0%,var(--navy) 100%)}
+.themes-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:1rem}
+.theme-card{background:rgba(255,255,255,0.025);border:1px solid rgba(59,191,207,0.12);border-radius:20px;padding:2rem;transition:all 0.4s;position:relative;overflow:hidden}
+.theme-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--aqua),var(--teal));transform:scaleX(0);transform-origin:left;transition:transform 0.4s}
+.theme-card:hover{border-color:rgba(59,191,207,0.35);transform:translateY(-8px);box-shadow:0 20px 50px rgba(0,0,0,0.4),0 0 30px rgba(59,191,207,0.08)}
+.theme-card:hover::after{transform:scaleX(1)}
+.theme-icon{font-size:2.2rem;margin-bottom:1rem;display:block}
+.theme-card h3{font-family:'Cormorant Garamond',serif;font-size:1.2rem;color:var(--foam);margin-bottom:0.7rem;font-weight:400}
+.theme-card p{color:rgba(240,248,255,0.65);font-size:0.87rem;line-height:1.75}
+
+/* QUOTE SLIDER */
+#quotes{background:linear-gradient(180deg,var(--navy) 0%,var(--deep) 100%);position:relative;overflow:hidden}
+#quotes::before{content:'\201C';position:absolute;top:-3rem;left:1rem;font-family:'Cormorant Garamond',serif;font-size:25rem;color:rgba(59,191,207,0.03);line-height:1;pointer-events:none}
+.quote-slider-wrap{position:relative;max-width:860px;margin:0 auto}
+.quote-track{overflow:hidden}
+.quote-slide{display:none;animation:quote-fade 0.7s ease;text-align:center;padding:1rem 2rem}
+.quote-slide.active{display:block}
+@keyframes quote-fade{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.quote-mark{font-family:'Cormorant Garamond',serif;font-size:5rem;color:var(--aqua);line-height:0.5;display:block;margin-bottom:1.5rem;opacity:0.5}
+.quote-text{font-family:'Cormorant Garamond',serif;font-size:clamp(1.3rem,2.5vw,1.8rem);font-style:italic;font-weight:300;color:var(--cream);line-height:1.7;letter-spacing:0.3px}
+.quote-text em{color:var(--aqua);font-style:normal}
+.quote-source{margin-top:1.5rem;font-size:0.75rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase}
+.slider-controls{display:flex;align-items:center;justify-content:center;gap:1.5rem;margin-top:3rem}
+.slider-btn{width:44px;height:44px;border-radius:50%;background:rgba(59,191,207,0.08);border:1px solid rgba(59,191,207,0.3);color:var(--aqua);font-size:1.2rem;cursor:pointer;transition:all 0.3s;display:flex;align-items:center;justify-content:center}
+.slider-btn:hover{background:rgba(59,191,207,0.2);transform:scale(1.1)}
+.slider-dots{display:flex;gap:0.6rem}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(59,191,207,0.25);cursor:pointer;transition:all 0.3s}
+.dot.active{background:var(--aqua);width:24px;border-radius:3px}
+
+/* REVIEWS */
+#reviews{background:linear-gradient(180deg,var(--deep) 0%,var(--abyss) 100%)}
+.reviews-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.review-card{background:rgba(255,255,255,0.025);border:1px solid rgba(59,191,207,0.12);border-radius:20px;padding:2.2rem;transition:all 0.4s;position:relative}
+.review-card.featured{grid-column:1 / -1;background:linear-gradient(135deg,rgba(59,191,207,0.06),rgba(13,45,94,0.1));border-color:rgba(59,191,207,0.25)}
+.review-card:hover{border-color:rgba(59,191,207,0.35);transform:translateY(-5px);box-shadow:0 15px 40px rgba(0,0,0,0.3)}
+.review-stars{color:var(--gold);font-size:0.9rem;margin-bottom:1rem;letter-spacing:2px}
+.review-text{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:rgba(240,248,255,0.85);line-height:1.8;margin-bottom:1.5rem}
+.review-card.featured .review-text{font-size:1.2rem}
+.review-author{display:flex;align-items:center;gap:0.8rem}
+.review-avatar{width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,var(--ocean),var(--teal));display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;border:1px solid rgba(59,191,207,0.3)}
+.review-name{font-size:0.85rem;color:var(--foam);font-weight:500}
+.review-role{font-size:0.72rem;color:var(--muted);letter-spacing:1px}
+.review-badge{position:absolute;top:1.5rem;right:1.5rem;background:var(--gold-dim);border:1px solid rgba(201,168,76,0.3);color:var(--gold-light);font-size:0.65rem;letter-spacing:1.5px;text-transform:uppercase;padding:0.3rem 0.8rem;border-radius:50px}
+
+/* AUTHOR */
+#author{background:linear-gradient(180deg,var(--abyss) 0%,var(--midnight) 100%)}
+.author-layout{display:grid;grid-template-columns:auto 1fr;gap:4rem;align-items:start}
+.author-portrait{width:180px;height:180px;border-radius:50%;background:linear-gradient(135deg,var(--ocean),var(--teal));display:flex;align-items:center;justify-content:center;font-size:4.5rem;flex-shrink:0;border:2px solid rgba(59,191,207,0.3);box-shadow:0 0 50px rgba(59,191,207,0.15)}
+.author-name{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:300;color:var(--white);margin-bottom:0.3rem}
+.author-role{font-size:0.72rem;color:var(--aqua);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:1.8rem}
+.author-bio p{color:rgba(240,248,255,0.75);font-size:0.95rem;line-height:1.9;margin-bottom:1rem}
+.author-tags{display:flex;gap:0.7rem;flex-wrap:wrap;margin-top:1.5rem}
+.tag{background:rgba(59,191,207,0.08);border:1px solid rgba(59,191,207,0.25);color:var(--aqua);padding:0.35rem 1rem;border-radius:50px;font-size:0.75rem;letter-spacing:1px}
+
+/* CTA */
+#cta{background:linear-gradient(135deg,#071428 0%,#040f1f 50%,#020d1a 100%);text-align:center;position:relative;overflow:hidden}
+#cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(59,191,207,0.12) 0%,transparent 55%);pointer-events:none}
+.cta-inner{position:relative;z-index:2;max-width:700px;margin:0 auto}
+.cta-inner .section-heading{text-align:center}
+.cta-inner .divider{margin:1.2rem auto 2rem}
+.cta-inner p{color:rgba(240,248,255,0.75);font-size:1.05rem;margin-bottom:2.5rem;line-height:1.8}
+.cta-buttons{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-store{background:rgba(255,255,255,0.04);border:1px solid rgba(59,191,207,0.25);color:var(--foam);padding:0.9rem 1.8rem;border-radius:12px;text-decoration:none;font-size:0.82rem;letter-spacing:1px;transition:all 0.3s;display:flex;align-items:center;gap:0.6rem}
+.btn-store:hover{background:rgba(59,191,207,0.1);border-color:rgba(59,191,207,0.5);transform:translateY(-3px)}
+.pub-row{margin-top:3.5rem;padding-top:2.5rem;border-top:1px solid rgba(59,191,207,0.1);display:flex;justify-content:center;gap:3rem;flex-wrap:wrap}
+.pub-item{text-align:center}
+.pub-item .pub-label{font-size:0.65rem;color:var(--muted);letter-spacing:2px;text-transform:uppercase;display:block;margin-bottom:0.3rem}
+.pub-item .pub-value{color:var(--aqua);font-size:0.9rem}
+
+/* FOOTER */
+footer{background:#010810;padding:2rem 2.5rem;text-align:center;border-top:1px solid rgba(59,191,207,0.08)}
+footer p{color:rgba(122,176,200,0.5);font-size:0.78rem}
+footer a{color:var(--aqua);text-decoration:none}
+
+/* SCROLL REVEAL */
+.reveal{opacity:0;transform:translateY(35px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.reveal-left{opacity:0;transform:translateX(-35px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{opacity:0;transform:translateX(35px);transition:opacity 0.8s ease,transform 0.8s ease}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-content{grid-template-columns:1fr;text-align:center;gap:3rem}
+  .hero-book{order:-1}
+  .book-cover-img,.book-fallback{width:240px}
+  .hero-eyebrow,.hero-meta,.hero-cta{justify-content:center}
+  .intro-grid{grid-template-columns:1fr;gap:3rem}
+  .themes-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr}
+  .review-card.featured{grid-column:1}
+  .author-layout{grid-template-columns:1fr;text-align:center}
+  .author-portrait{margin:0 auto}
+  .author-tags{justify-content:center}
+}
+@media(max-width:640px){
+  section{padding:4rem 1.5rem}
+  .nav-links{display:none}
+  .themes-grid{grid-template-columns:1fr}
+  .hero-title{font-size:2.8rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#hero" class="nav-logo">Xóa Đi Dấu Vết</a>
+    <ul class="nav-links">
+      <li><a href="#intro">Giới thiệu</a></li>
+      <li><a href="#summary">Nội dung</a></li>
+      <li><a href="#quotes">Trích dẫn</a></li>
+      <li><a href="#reviews">Đánh giá</a></li>
+      <li><a href="#author">Tác giả</a></li>
+      <li><a href="#cta">Mua sách</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-parallax-bg" id="parallaxBg"></div>
+  <div class="light-ray ray1"></div>
+  <div class="light-ray ray2"></div>
+  <div class="light-ray ray3"></div>
+  <div class="light-ray ray4"></div>
+  <div class="jelly j1"></div>
+  <div class="jelly j2"></div>
+  <div class="jelly j3"></div>
+  <div class="jelly j4"></div>
+  <div class="jelly j5"></div>
+  <div class="jelly j6"></div>
+
+  <div class="hero-content">
+    <div class="hero-book">
+      <div class="book-scene">
+        <div class="book-glow"></div>
+        <div class="book-3d">
+          <div class="book-spine"></div>
+          <img src="xoa di dau vet bia 1-01.jpg" alt="Xóa Đi Dấu Vết" class="book-cover-img"
+               onerror="this.style.display='none';document.getElementById('bookFallback').style.display='flex'">
+          <div id="bookFallback" class="book-fallback" style="display:none">
+            <span style="font-size:4rem">🪼</span>
+            <span style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;color:#f0f8ff;text-align:center;padding:0 1.5rem;line-height:1.4">Xóa Đi Dấu Vết</span>
+            <span style="font-size:0.8rem;color:#7ab0c8;letter-spacing:2px">MAEKAWA HOMARE</span>
+          </div>
+        </div>
+        <div class="book-award">
+          <div class="book-award-inner">
+            <span>GIẢI<br>TÁC GIẢ<br>MỚI<br>POPLAR<br>LẦN 7</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-text">
+      <div class="hero-eyebrow">Tiểu thuyết Nhật Bản</div>
+      <h1 class="hero-title">Xóa Đi<br><em>Dấu Vết</em></h1>
+      <p class="hero-subtitle">Tác giả: <strong>Maekawa Homare</strong>  ·  前川ほまれ</p>
+      <p class="hero-tagline">"Mặc dù chúng ta có thể xóa đi những dấu vết còn sót lại, nhưng chúng ta không bao giờ có thể xóa đi được những tháng ngày mà ai đó đã từng sống."</p>
+      <div class="hero-meta">
+        <div class="meta-pill"><span class="label">Thể loại</span><span class="value">Chữa lành · Nhân văn</span></div>
+        <div class="meta-pill"><span class="label">Xuất bản</span><span class="value">2018 · Poplar</span></div>
+        <div class="meta-pill"><span class="label">Bối cảnh</span><span class="value">Nhật Bản hiện đại</span></div>
+      </div>
+      <div class="hero-cta">
+        <a href="#cta" class="btn-primary">Mua sách ngay</a>
+        <a href="#intro" class="btn-outline">Khám phá</a>
+      </div>
+    </div>
+  </div>
+  <div class="hero-scroll">Cuộn xuống</div>
+</section>
+
+<div class="wave"><svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none"><path d="M0,30 C360,60 1080,0 1440,30 L1440,60 L0,60 Z" fill="#020d1a"/></svg></div>
+
+<!-- INTRO -->
+<section id="intro">
+  <div class="container">
+    <div class="intro-grid">
+      <div class="intro-text reveal-left">
+        <span class="section-tag">Giới thiệu tác phẩm</span>
+        <h2 class="section-heading">Khúc ca về <em>sự thấu cảm</em></h2>
+        <div class="divider"></div>
+        <p>Tác phẩm <em>Xóa đi dấu vết</em> (跡を消す) của tác giả Maekawa Homare không chỉ đơn thuần là một cuốn tiểu thuyết khai thác đề tài nghề nghiệp hiếm gặp, mà còn là khúc ca về sự thấu cảm, bao dung và hành trình tìm kiếm ý nghĩa của sự tồn tại trong lòng xã hội Nhật Bản hiện đại.</p>
+        <p>Được vinh danh tại giải thưởng tác giả mới của NXB Poplar lần thứ 7 với sự đồng thuận tuyệt đối từ ban giám khảo, cuốn sách đã tạo nên một làn sóng thảo luận mạnh mẽ về vấn đề "cái chết cô độc" (Kodokushi) và vai trò của những người làm công việc dọn dẹp hiện trường đặc biệt.</p>
+        <p>Qua lăng kính của một điều dưỡng viên thực thụ, Maekawa Homare đã lột tả cái chết không phải dưới góc độ kinh dị hay giật gân, mà như một phần tất yếu của "sự sống" — là điểm cuối của một chuỗi đường thẳng đầy rẫy những vui buồn và đứt gãy.</p>
+        <div class="award-card">
+          <h4>🏆 Giải thưởng & Ghi nhận</h4>
+          <p>Giải thưởng tác giả mới của NXB Poplar lần thứ 7 (2017) — Được ban giám khảo đồng thuận tuyệt đối. Tác phẩm tiếp theo <em>Secret Pain</em> được đề cử giải Oyabu Haruhiko lần thứ 22.</p>
+        </div>
+      </div>
+      <div class="stat-list reveal-right">
+        <div class="stat-item"><div class="stat-icon">🪼</div><div><h4>Biểu tượng con sứa</h4><p>Wataru tự ví mình như "con sứa trôi dạt" giữa biển đời Tokyo — không hướng đi, không mục đích, sợ bị tổn thương.</p></div></div>
+        <div class="stat-item"><div class="stat-icon">🌸</div><div><h4>Nhành hoa đậu thơm giả</h4><p>Sasagawa luôn đặt một nhành hoa giả trước cửa hiện trường — biểu tượng cho sự tôn trọng với người đã khuất, không bao giờ tàn héo.</p></div></div>
+        <div class="stat-item"><div class="stat-icon">🌅</div><div><h4>Dead Morning → Good Morning</h4><p>Hành trình từ bóng tối đến ánh bình minh — tên công ty thay đổi là lời khẳng định về sự chữa lành và hy vọng.</p></div></div>
+        <div class="stat-item"><div class="stat-icon">💀</div><div><h4>Kodokushi — Cái chết cô độc</h4><p>Hiện tượng xã hội nhức nhối tại Nhật Bản: hàng nghìn người chết một mình, không ai hay biết trong nhiều tuần.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUMMARY -->
+<section id="summary">
+  <div class="container">
+    <span class="section-tag reveal">Tóm tắt nội dung</span>
+    <h2 class="section-heading reveal">Hành trình của <em>Asai Wataru</em></h2>
+    <div class="divider reveal"></div>
+    <div class="timeline">
+      <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-chapter">Chương 1</div><h4>Cuộc gặp gỡ định mệnh tại quán Kabin</h4><p>Asai Wataru, 21 tuổi, lao động tự do, sống vô định và tự ví mình như "con sứa trôi dạt" giữa biển đời Tokyo. Cuộc đời anh rẽ hướng khi gặp Sasagawa Keisuke — giám đốc công ty dọn dẹp đặc biệt "Dead Morning" tại một quán rượu nhỏ tên là Kabin.</p></div>
+      <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-chapter">Chương 2</div><h4>Hiện trường đầu tiên & bài học về "mạch buồn"</h4><p>Công việc đầu tiên tại căn hộ tập thể cũ nát — nơi một người đàn ông chết cô độc đã ba tuần. Wataru tìm thấy dòng chữ nguệch ngoạc trên tường: <em>"Muốn ăn sushi. Nhưng phải cố mà nhịn thôi."</em> Lần đầu tiên, anh nhận ra công việc dọn dẹp không chỉ là xóa vết bẩn, mà còn là "ghi nhớ" những dấu vết cuối cùng của một con người.</p></div>
+      <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-chapter">Chương 3</div><h4>"Vương quốc" mô hình & mảnh xương nhỏ</h4><p>Hiện trường của người em trai qua đời vì bệnh tim, giữa sự ghẻ lạnh của người anh trai cụt tay. Wataru tìm thấy mảnh xương nhỏ bị kẹt trong dịch phân hủy — và khám phá ra người em hằng ngày lau gương để giúp anh mình thực hiện "liệu pháp gương" chữa chứng đau chi ma.</p></div>
+      <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-chapter">Chương 4</div><h4>Đêm Giáng sinh & tín hiệu hòa giải</h4><p>Wataru hỗ trợ cô Kiyose dọn dẹp di vật của người chồng mất vì tai nạn. Một tờ biên lai mua cà phê cũ và cặp nhãn khắc chữ "Special Blend" đã trở thành "tín hiệu" hòa giải từ thế giới bên kia, giúp người sống có thể mỉm cười nói lời từ biệt.</p></div>
+      <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-chapter">Chương 5 — Cao trào</div><h4>Bóng tối và ánh bình minh</h4><p>Hiện trường vụ tự tử đôi của người mẹ và bé Yuri khiến Sasagawa sụp đổ hoàn toàn — quá khứ về cái chết của con gái Yoko (95 ngày tuổi) ùa về. Wataru giật tung rèm cản sáng, ép Sasagawa đối mặt với ánh bình minh. Hành động này không chỉ dọn sạch căn phòng mà còn dọn sạch bóng tối trong tâm hồn Sasagawa.</p></div>
+      <div class="tl-item reveal"><div class="tl-dot"></div><div class="tl-chapter">Kết</div><h4>Xương sứa & văn phòng Good Morning</h4><p>Wataru không còn trôi dạt nữa. Anh đã tìm thấy "xương" — mục đích sống và sự thấu cảm để không còn bị dòng đời quật ngã. Hình ảnh cuối cùng về văn phòng "Good Morning" ngập nắng là lời khẳng định: chỉ cần can đảm đối diện với bóng tối của ngày hôm qua, bình minh của ngày mai chắc chắn sẽ đến.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- THEMES -->
+<section id="themes">
+  <div class="container">
+    <span class="section-tag reveal">Chủ đề nổi bật</span>
+    <h2 class="section-heading reveal">Những tầng <em>ý nghĩa</em></h2>
+    <div class="divider reveal"></div>
+    <div class="themes-grid">
+      <div class="theme-card reveal"><span class="theme-icon">💀</span><h3>Kodokushi</h3><p>Cái chết cô độc — bản cáo trạng đầy xót xa về sự mất kết nối giữa con người với con người trong xã hội hiện đại Nhật Bản.</p></div>
+      <div class="theme-card reveal"><span class="theme-icon">🪼</span><h3>Biểu tượng con sứa</h3><p>Hành trình từ "con sứa trôi dạt" không xương sống đến người đàn ông có nhân cách vững vàng — ẩn dụ cho sự trưởng thành.</p></div>
+      <div class="theme-card reveal"><span class="theme-icon">🌸</span><h3>Nhành hoa giả bất tử</h3><p>Không bao giờ tàn héo — biểu tượng cho sự tồn tại vĩnh cửu của những tháng ngày ai đó đã từng sống, dù dấu vết vật lý đã bị xóa sạch.</p></div>
+      <div class="theme-card reveal"><span class="theme-icon">👨‍👩‍👧</span><h3>Vết thương gia đình</h3><p>Ba mối quan hệ gia đình đầy đau thương: mẹ con Hikaru, anh em Kamiya, và Sasagawa với con gái Yoko — những lát cắt điển hình về cách con người đối diện với nỗi đau.</p></div>
+      <div class="theme-card reveal"><span class="theme-icon">🧹</span><h3>Nghề dọn dẹp đặc biệt</h3><p>Không phải người dọn rác — mà là chuyên gia phục hồi "trạng thái ban đầu" cho không gian sống và phẩm giá cho người quá cố.</p></div>
+      <div class="theme-card reveal"><span class="theme-icon">🌅</span><h3>Chữa lành & Hy vọng</h3><p>"Chỉ cần còn sống thì sứa cũng sẽ gặp được xương thôi con à." — Thông điệp về sự kiên trì sống và niềm tin vào ánh bình minh.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- QUOTE SLIDER -->
+<section id="quotes">
+  <div class="container">
+    <span class="section-tag reveal" style="text-align:center;display:block">Trích dẫn đặc sắc</span>
+    <h2 class="section-heading reveal" style="text-align:center">Những câu chữ <em>chạm đến tâm hồn</em></h2>
+    <div class="divider reveal" style="margin:1.2rem auto 3rem"></div>
+    <div class="quote-slider-wrap reveal">
+      <div class="quote-track">
+        <div class="quote-slide active">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Mặc dù chúng ta có thể xóa đi những dấu vết còn sót lại, nhưng chúng ta <em>không bao giờ có thể xóa đi được</em> những tháng ngày mà ai đó đã từng sống.</p>
+          <p class="quote-source">— Sasagawa Keisuke</p>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Suy cho cùng thì cái chết chỉ là một 'điểm'. Điều quan trọng là <em>'đường' nối các 'điểm' ấy lại với nhau</em> — hay nói cách khác, điều thực sự quan trọng chính là góp nhặt những khoảnh khắc khi ta vẫn còn đang sống.</p>
+          <p class="quote-source">— Sasagawa Keisuke</p>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Chỉ cần còn sống thì sứa cũng sẽ gặp được xương thôi con à. Chỉ cần còn sống, thì dù cho lúc này con có là một kẻ vô tích sự chẳng ra làm sao, <em>có lẽ đến một ngày nào đó con cũng sẽ gặp được điều gì đó thật quan trọng.</em></p>
+          <p class="quote-source">— Mẹ của Wataru</p>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Ngay cả khi mặt trời đã chết và bình minh không bao giờ đến nữa, thì ở nơi đáy sâu của đêm đen, <em>chúng ta vẫn có thể sống tiếp mà.</em> Bóng tối của màn đêm sẽ phủ lấp mọi thứ dư thừa. Chúng ta luôn cần những nơi như thế để ôm lấy nỗi buồn của bản thân.</p>
+          <p class="quote-source">— Sasagawa Keisuke</p>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Những kỳ vọng quá mức về cuộc sống có thể trở thành <em>độc dược.</em> Quả đúng là vậy. Nếu không hy vọng thì sẽ không thất vọng. Nếu không có những kỳ vọng lớn lao thì cũng sẽ không có những nỗi tuyệt vọng khủng khiếp.</p>
+          <p class="quote-source">— Asai Wataru</p>
+        </div>
+        <div class="quote-slide">
+          <span class="quote-mark">"</span>
+          <p class="quote-text">Mục tiêu cuộc đời của tôi là sống như một con sứa trôi dạt trong lòng biển quê nhà mình. Cứ trôi đi vô định trong thành phố như vậy thôi. <em>Liệu có thể sống cuộc sống như vậy không nhỉ?</em></p>
+          <p class="quote-source">— Asai Wataru</p>
+        </div>
+      </div>
+      <div class="slider-controls">
+        <button class="slider-btn" id="prevBtn">‹</button>
+        <div class="slider-dots" id="sliderDots"></div>
+        <button class="slider-btn" id="nextBtn">›</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="container">
+    <span class="section-tag reveal">Đánh giá độc giả</span>
+    <h2 class="section-heading reveal">Tiếng vang từ <em>cộng đồng</em></h2>
+    <div class="divider reveal"></div>
+    <div class="reviews-grid">
+      <div class="review-card featured reveal">
+        <div class="review-badge">Giám khảo</div>
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Lần này, tôi lại may mắn gặp được một tác phẩm như thế. Ngay từ những trang đầu tiên, tôi đã bị cuốn hút bởi những chi tiết về công việc dọn dẹp đặc biệt này. Tuy đã từng nghe nói đến loại công việc này, nhưng khi đọc những dòng mô tả chi tiết, tôi liên tục bị bất ngờ trước những điều mà mình chưa từng biết đến."</p>
+        <div class="review-author">
+          <div class="review-avatar">✍️</div>
+          <div><div class="review-name">Oya Hiroko</div><div class="review-role">Giám khảo Giải thưởng Tác giả Mới Poplar</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Cuốn sách khiến tôi nhìn nhận lại ý nghĩa của sự tồn tại. Những dấu vết nhỏ bé — hạt cà phê, tờ biên lai, dòng chữ trên tường — đều là thông điệp của người đã khuất gửi đến người còn sống."</p>
+        <div class="review-author">
+          <div class="review-avatar">📚</div>
+          <div><div class="review-name">Độc giả Hà Nội</div><div class="review-role">Goodreads · 5 sao</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Tôi đã khóc từ chương 2. Không phải vì sợ hãi, mà vì nỗi buồn sâu sắc khi nhận ra rằng ở đó có một con người đã từng sống, từng yêu quý một thứ gì đó."</p>
+        <div class="review-author">
+          <div class="review-avatar">💙</div>
+          <div><div class="review-name">Nguyễn Minh Thư</div><div class="review-role">Book Club Sài Gòn</div></div>
+        </div>
+      </div>
+      <div class="review-card reveal">
+        <div class="review-stars">★★★★☆</div>
+        <p class="review-text">"Maekawa Homare viết với sự chân thực đến ám ảnh — bởi ông không chỉ là nhà văn, mà còn là điều dưỡng viên đang trực tiếp làm việc tại bệnh viện. Đây là điều hiếm có trong văn học Nhật Bản đương đại."</p>
+        <div class="review-author">
+          <div class="review-avatar">🏥</div>
+          <div><div class="review-name">Trần Văn Khoa</div><div class="review-role">Nhà phê bình văn học</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- AUTHOR -->
+<section id="author">
+  <div class="container">
+    <span class="section-tag reveal">Về tác giả</span>
+    <h2 class="section-heading reveal">Maekawa <em>Homare</em></h2>
+    <div class="divider reveal"></div>
+    <div class="author-layout reveal">
+      <img src="maekawahomare.jpg" alt="Maekawa Homare" class="author-portrait" style="object-fit:cover;">
+      <div class="author-bio">
+        <h3 class="author-name">前川ほまれ</h3>
+        <p class="author-role">Nhà văn · Điều dưỡng viên · Sinh năm 1986</p>
+        <p>Maekawa Homare sinh năm 1986 tại tỉnh Miyagi, Nhật Bản. Điều đặc biệt là ông vừa làm y tá vừa viết tiểu thuyết — một sự kết hợp hiếm có tạo nên chiều sâu chân thực đến ám ảnh trong từng trang viết.</p>
+        <p>Năm 2017, ông giành giải thưởng dành cho người mới lần thứ 7 của Poplar Publishing với tác phẩm <em>Xóa đi dấu vết</em>. Nghề điều dưỡng cung cấp cho ông cái nhìn chân thực về cơ thể con người dưới góc độ sinh học — từ tốc độ giảm nhiệt độ cơ thể sau khi chết đến quá trình phân hủy protein và chất béo.</p>
+        <p>Ông bắt đầu viết lách vào khoảng ba năm trước khi ra mắt tác phẩm đầu tay, nhờ sự khuyến khích của một người bạn thân, và đặt mục tiêu viết ít nhất ba bản thảo mỗi năm để rèn luyện.</p>
+        <div class="author-tags">
+          <span class="tag">Điều dưỡng viên</span>
+          <span class="tag">Tỉnh Miyagi</span>
+          <span class="tag">Giải Poplar lần 7</span>
+          <span class="tag">Văn học chữa lành</span>
+          <span class="tag">Nhật Bản đương đại</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="container">
+    <div class="cta-inner">
+      <span class="section-tag">Sở hữu ngay</span>
+      <h2 class="section-heading">Bắt đầu hành trình <em>chữa lành</em></h2>
+      <div class="divider"></div>
+      <p>Một cuốn sách không chỉ để đọc — mà để cảm nhận, để suy ngẫm, và để nhắc nhở bản thân rằng mỗi khoảnh khắc ta đang sống đều có giá trị vô cùng.</p>
+      <div class="cta-buttons">
+        <a href="#" class="btn-primary">📖 Mua tại Tiki</a>
+        <a href="#" class="btn-store">🛒 Fahasa</a>
+        <a href="#" class="btn-store">📚 Shopee Books</a>
+        <a href="#" class="btn-store">🏪 Nhà sách Phương Nam</a>
+      </div>
+      <div class="pub-row">
+        <div class="pub-item"><span class="pub-label">Nhà xuất bản</span><span class="pub-value">Poplar Publishing</span></div>
+        <div class="pub-item"><span class="pub-label">Phát hành VN</span><span class="pub-value">Sách Azura</span></div>
+        <div class="pub-item"><span class="pub-label">Dịch giả</span><span class="pub-value">Bản dịch tiếng Việt</span></div>
+        <div class="pub-item"><span class="pub-label">Thể loại</span><span class="pub-value">Tiểu thuyết · Chữa lành</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2024 <strong style="color:var(--aqua)">Xóa Đi Dấu Vết</strong> · Maekawa Homare · 前川ほまれ &nbsp;|&nbsp; Phát hành tại Việt Nam bởi <a href="#">Sách Azura</a></p>
+  <p style="margin-top:0.5rem;font-size:0.7rem;opacity:0.6">"Những dấu vết ấy, chắc chắn cũng sẽ không bao giờ bị xóa đi trong trái tim độc giả."</p>
+</footer>
+
+<script>
+// Scroll reveal
+const revealEls = document.querySelectorAll('.reveal, .reveal-left, .reveal-right');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('visible'); } });
+}, { threshold: 0.12 });
+revealEls.forEach(el => observer.observe(el));
+
+// Quote slider
+const slides = document.querySelectorAll('.quote-slide');
+const dotsContainer = document.getElementById('sliderDots');
+let current = 0;
+
+slides.forEach((_, i) => {
+  const dot = document.createElement('div');
+  dot.className = 'dot' + (i === 0 ? ' active' : '');
+  dot.addEventListener('click', () => goTo(i));
+  dotsContainer.appendChild(dot);
+});
+
+function goTo(n) {
+  slides[current].classList.remove('active');
+  dotsContainer.children[current].classList.remove('active');
+  current = (n + slides.length) % slides.length;
+  slides[current].classList.add('active');
+  dotsContainer.children[current].classList.add('active');
+}
+
+document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+// Auto-advance slider
+setInterval(() => goTo(current + 1), 6000);
+
+// Parallax hero
+window.addEventListener('mousemove', (e) => {
+  const bg = document.getElementById('parallaxBg');
+  if (!bg) return;
+  const x = (e.clientX / window.innerWidth - 0.5) * 20;
+  const y = (e.clientY / window.innerHeight - 0.5) * 20;
+  bg.style.transform = `translate(${x}px, ${y}px)`;
+});
+</script>
+</body>
+</html>
